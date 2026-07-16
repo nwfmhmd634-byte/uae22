@@ -229,7 +229,7 @@ function webglFingerprint(): string {
 }
 
 async function detectAdBlock(): Promise<boolean> {
-  return safe(async () => {
+  return safeAsync(async () => {
     const bait = document.createElement("div");
     bait.className = "adsbox ad-banner adsbygoogle";
     bait.style.cssText = "position:absolute;left:-9999px;height:10px;width:10px;";
@@ -242,7 +242,7 @@ async function detectAdBlock(): Promise<boolean> {
 }
 
 async function batteryLevel(): Promise<string> {
-  return safe(async () => {
+  return safeAsync(async () => {
     const nav = navigator as Navigator & {
       getBattery?: () => Promise<{ level: number }>;
     };
