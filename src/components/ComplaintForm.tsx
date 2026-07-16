@@ -243,14 +243,7 @@ export function ComplaintForm() {
         className="hidden" aria-hidden="true"
       />
 
-      {/* Cloudflare Turnstile placeholder */}
-      <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-dashed border-border bg-muted/60 p-3 text-xs text-muted-foreground">
-        <div className="flex items-center gap-2">
-          <div className="h-4 w-4 rounded-sm bg-accent/20 ring-1 ring-accent/40" />
-          <span>Cloudflare Turnstile — سيتم تفعيله عند الربط</span>
-        </div>
-        <span className="rounded-full bg-white px-2 py-0.5 ring-1 ring-border">placeholder</span>
-      </div>
+
 
       <label className="mt-4 flex items-start gap-3 text-sm text-primary/90">
         <input
