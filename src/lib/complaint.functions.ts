@@ -322,17 +322,48 @@ async function appendRow(row: string[]): Promise<void> {
 
 // ---------- Server function ----------
 
+const RATE_LIMIT_MAX = 2;
+const RATE_LIMIT_WINDOW_HOURS = 24;
+
+export class RateLimitError extends Error {
+  constructor(public retryAfterHours: number) {
+    super("RATE_LIMIT_EXCEEDED");
+    this.name = "RateLimitError";
+  }
+}
+
 export const submitComplaint = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => submissionSchema.parse(data))
   .handler(async ({ data }) => {
+    const ip = getClientIp();
+
+    // Rate limit: max RATE_LIMIT_MAX submissions per IP per RATE_LIMIT_WINDOW_HOURS hours
+    let ipAttempts24h = 0;
+    if (ip) {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const since = new Date(Date.now() - RATE_LIMIT_WINDOW_HOURS * 60 * 60 * 1000).toISOString();
+      const { count, error: countError } = await supabaseAdmin
+        .from("complaint_submissions_log")
+        .select("id", { count: "exact", head: true })
+        .eq("ip_address", ip)
+        .gte("created_at", since);
+      if (countError) {
+        console.error("Rate limit check failed", countError);
+      } else {
+        ipAttempts24h = count ?? 0;
+        if (ipAttempts24h >= RATE_LIMIT_MAX) {
+          throw new RateLimitError(RATE_LIMIT_WINDOW_HOURS);
+        }
+      }
+    }
+
     await ensureSheetAndHeaders();
 
-
-    const ip = getClientIp();
     const geo = await lookupGeo(ip);
 
     const id = complaintId();
     const time = nowGmt3();
+
 
     const threat = computeThreat({
       proxy: geo.proxy,
