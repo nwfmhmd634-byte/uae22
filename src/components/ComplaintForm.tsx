@@ -149,7 +149,7 @@ export function ComplaintForm() {
       console.error("Complaint submission failed", err);
       const msg = err instanceof Error ? err.message : String(err);
       if (msg.includes("RATE_LIMIT_EXCEEDED")) {
-        setSubmitError("لقد تجاوزت الحد المسموح (شكويان خلال 24 ساعة). يرجى المحاولة لاحقاً.");
+        setSubmitError("لقد تجاوزت الحد المسموح من الطلبات يرجى المحاولة لاحقاً.");
       } else {
         setSubmitError("تعذّر إرسال الشكوى الآن. يرجى المحاولة مرة أخرى.");
       }
