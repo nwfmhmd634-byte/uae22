@@ -392,7 +392,6 @@ export const submitComplaint = createServerFn({ method: "POST" })
       data.phone,
       data.email,
       data.emirate,
-      data.category,
       data.details,
       orUnknown(ip),
       geo.country,
