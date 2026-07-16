@@ -424,6 +424,9 @@ export const submitComplaint = createServerFn({ method: "POST" })
       String(data.tracking.errorCount),
       String(threat.score),
       threat.classification,
+      "Yes",
+      verification.verifiedAt,
+      String(verification.attempts),
     ];
 
     await appendRow(row);
