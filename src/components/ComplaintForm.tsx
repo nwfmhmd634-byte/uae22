@@ -1,6 +1,9 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2, ShieldCheck, AlertCircle } from "lucide-react";
+import { collectTracking, installTracking } from "@/lib/tracking";
+import { submitComplaint } from "@/lib/complaint.functions";
 
 const EMIRATES = [
   "أبوظبي",
@@ -69,10 +72,19 @@ function sanitize(v: string) {
 
 export function ComplaintForm() {
   const navigate = useNavigate();
+  const submit = useServerFn(submitComplaint);
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Errors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [detailsCount, setDetailsCount] = useState(0);
+  const formStartedAt = useMemo(() => Date.now(), []);
+  const submittedRef = useRef(false);
+  const trackerRef = useRef<ReturnType<typeof installTracking> | null>(null);
+
+  useEffect(() => {
+    trackerRef.current = installTracking();
+  }, []);
 
   useEffect(() => {
     const first = Object.keys(errors)[0];
@@ -91,7 +103,7 @@ export function ComplaintForm() {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (submitting) return;
+    if (submitting || submittedRef.current) return;
     const fd = new FormData(e.currentTarget);
 
     // Honeypot: bots often fill hidden fields
@@ -100,13 +112,36 @@ export function ComplaintForm() {
     const values = readValues(fd);
     const next = validate(values);
     setErrors(next);
+    setSubmitError(null);
     if (Object.keys(next).length > 0) return;
 
     setSubmitting(true);
-    // Simulate submission processing (no backend attached in this build)
-    await new Promise((r) => setTimeout(r, 900));
-    setSubmitting(false);
-    navigate({ to: "/thank-you" });
+    try {
+      const tracker = trackerRef.current;
+      const tracking = await collectTracking({
+        formStartedAt,
+        interactionCount: tracker?.getInteractionCount() ?? 0,
+        pasteCount: tracker?.getPasteCount() ?? 0,
+      });
+      await submit({
+        data: {
+          fullName: values.fullName,
+          phone: values.phone,
+          email: values.email,
+          emirate: values.emirate,
+          category: values.category,
+          details: values.details,
+          tracking,
+        },
+      });
+      submittedRef.current = true;
+      navigate({ to: "/thank-you" });
+    } catch (err) {
+      console.error("Complaint submission failed", err);
+      setSubmitError("تعذّر إرسال الشكوى الآن. يرجى المحاولة مرة أخرى.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const inputBase =
@@ -224,6 +259,18 @@ export function ComplaintForm() {
         </span>
       </label>
       {errors.consent && <FieldError message={errors.consent} />}
+
+      {submitError && (
+        <div
+          role="alert"
+          className="mt-4 flex items-start gap-2 rounded-xl border border-highlight/30 bg-highlight/10 px-4 py-3 text-sm text-highlight"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{submitError}</span>
+        </div>
+      )}
+
+
 
       <button
         type="submit"
