@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { CheckCircle2, Loader2, ShieldCheck, AlertCircle, Lock } from "lucide-react";
+import { CheckCircle2, Loader2, ShieldCheck, AlertCircle } from "lucide-react";
 import { collectTracking, installTracking } from "@/lib/tracking";
 import { submitComplaint } from "@/lib/complaint.functions";
-import { OtpVerification } from "./OtpVerification";
+
 
 const EMIRATES = [
   "أبوظبي",
@@ -79,13 +79,9 @@ export function ComplaintForm() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [detailsCount, setDetailsCount] = useState(0);
-  const [verifiedEmail, setVerifiedEmail] = useState<string | null>(null);
-  const [emailValue, setEmailValue] = useState("");
   const formStartedAt = useMemo(() => Date.now(), []);
   const submittedRef = useRef(false);
-  const emailVerified = !!verifiedEmail && verifiedEmail === emailValue.trim().toLowerCase();
-  const canRequestOtp =
-    !errors.email && emailValue.trim().length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailValue.trim());
+
 
   const trackerRef = useRef<ReturnType<typeof installTracking> | null>(null);
 
