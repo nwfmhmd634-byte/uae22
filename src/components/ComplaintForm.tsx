@@ -80,22 +80,19 @@ export function ComplaintForm() {
   const [detailsCount, setDetailsCount] = useState(0);
   const formStartedAt = useMemo(() => Date.now(), []);
   const submittedRef = useRef(false);
+
   const trackerRef = useRef<ReturnType<typeof installTracking> | null>(null);
 
   useEffect(() => {
     trackerRef.current = installTracking();
   }, []);
 
-  useEffect(() => {
-    const first = Object.keys(errors)[0];
-    if (!first || !formRef.current) return;
-    const el = formRef.current.querySelector<HTMLElement>(`[name="${first}"]`);
-    el?.focus();
-  }, [errors]);
-
   const onBlurField = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    // Only validate an individual field on blur — never touch other fields
+    // or move focus, otherwise typing/tabbing gets hijacked.
     const name = e.target.name as keyof Errors;
-    const fd = new FormData(formRef.current!);
+    if (!formRef.current) return;
+    const fd = new FormData(formRef.current);
     const values = readValues(fd);
     const next = validate(values);
     setErrors((prev) => ({ ...prev, [name]: next[name] }));
@@ -104,7 +101,8 @@ export function ComplaintForm() {
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submitting || submittedRef.current) return;
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
 
     // Honeypot: bots often fill hidden fields
     if (trim(fd.get("website"))) return;
@@ -113,7 +111,13 @@ export function ComplaintForm() {
     const next = validate(values);
     setErrors(next);
     setSubmitError(null);
-    if (Object.keys(next).length > 0) return;
+    
+    if (Object.keys(next).length > 0) {
+      const firstKey = Object.keys(next)[0];
+      const el = form.querySelector<HTMLElement>(`[name="${firstKey}"]`);
+      el?.focus();
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -239,14 +243,7 @@ export function ComplaintForm() {
         className="hidden" aria-hidden="true"
       />
 
-      {/* Cloudflare Turnstile placeholder */}
-      <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-dashed border-border bg-muted/60 p-3 text-xs text-muted-foreground">
-        <div className="flex items-center gap-2">
-          <div className="h-4 w-4 rounded-sm bg-accent/20 ring-1 ring-accent/40" />
-          <span>Cloudflare Turnstile — سيتم تفعيله عند الربط</span>
-        </div>
-        <span className="rounded-full bg-white px-2 py-0.5 ring-1 ring-border">placeholder</span>
-      </div>
+
 
       <label className="mt-4 flex items-start gap-3 text-sm text-primary/90">
         <input
