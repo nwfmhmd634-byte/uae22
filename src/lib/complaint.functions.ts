@@ -310,7 +310,7 @@ async function ensureSheetAndHeaders(): Promise<void> {
 
 async function appendRow(row: string[]): Promise<void> {
   const res = await gwFetch(
-    `/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SHEET_NAME)}!A:BA:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
+    `/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SHEET_NAME)}!A:BZ:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
     {
       method: "POST",
       body: JSON.stringify({ values: [row] }),
