@@ -111,7 +111,7 @@ export function ComplaintForm() {
     const next = validate(values);
     setErrors(next);
     setSubmitError(null);
-    attemptedRef.current = true;
+    
     if (Object.keys(next).length > 0) {
       const firstKey = Object.keys(next)[0];
       const el = form.querySelector<HTMLElement>(`[name="${firstKey}"]`);
