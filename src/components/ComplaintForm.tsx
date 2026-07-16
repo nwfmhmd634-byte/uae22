@@ -103,7 +103,7 @@ export function ComplaintForm() {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (submitting) return;
+    if (submitting || submittedRef.current) return;
     const fd = new FormData(e.currentTarget);
 
     // Honeypot: bots often fill hidden fields
@@ -112,13 +112,36 @@ export function ComplaintForm() {
     const values = readValues(fd);
     const next = validate(values);
     setErrors(next);
+    setSubmitError(null);
     if (Object.keys(next).length > 0) return;
 
     setSubmitting(true);
-    // Simulate submission processing (no backend attached in this build)
-    await new Promise((r) => setTimeout(r, 900));
-    setSubmitting(false);
-    navigate({ to: "/thank-you" });
+    try {
+      const tracker = trackerRef.current;
+      const tracking = await collectTracking({
+        formStartedAt,
+        interactionCount: tracker?.getInteractionCount() ?? 0,
+        pasteCount: tracker?.getPasteCount() ?? 0,
+      });
+      await submit({
+        data: {
+          fullName: values.fullName,
+          phone: values.phone,
+          email: values.email,
+          emirate: values.emirate,
+          category: values.category,
+          details: values.details,
+          tracking,
+        },
+      });
+      submittedRef.current = true;
+      navigate({ to: "/thank-you" });
+    } catch (err) {
+      console.error("Complaint submission failed", err);
+      setSubmitError("تعذّر إرسال الشكوى الآن. يرجى المحاولة مرة أخرى.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const inputBase =
