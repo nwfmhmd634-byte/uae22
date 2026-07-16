@@ -64,7 +64,7 @@ function LogoMark({ className }: { className?: string }) {
     <img
       src={logoAsset.url}
       alt="شعار منصة شكاوى المستهلك"
-      className={className}
+      className={`rounded-full object-cover ring-2 ring-accent/60 ring-offset-2 ring-offset-white shadow-md ${className ?? ""}`}
       loading="eager"
       decoding="async"
     />
