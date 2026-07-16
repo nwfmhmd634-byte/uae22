@@ -205,12 +205,21 @@ export function ComplaintForm() {
         </Field>
 
         <Field label="البريد الإلكتروني" name="email" error={errors.email}>
-          <input
-            id="email" name="email" type="email" autoComplete="email"
-            maxLength={120} required onBlur={onBlurField} dir="ltr"
-            className={inputBase} placeholder="name@example.com"
-            aria-invalid={!!errors.email}
-          />
+          <div className="relative">
+            <input
+              id="email" name="email" type="email" autoComplete="email"
+              maxLength={120} required onBlur={onBlurField} dir="ltr"
+              value={emailValue}
+              onChange={(e) => setEmailValue(e.target.value)}
+              readOnly={emailVerified}
+              className={inputBase + (emailVerified ? " bg-emerald-50/50 pr-10" : "")}
+              placeholder="name@example.com"
+              aria-invalid={!!errors.email}
+            />
+            {emailVerified && (
+              <Lock className="pointer-events-none absolute inset-y-0 left-3 my-auto h-4 w-4 text-emerald-600" />
+            )}
+          </div>
         </Field>
 
         <Field label="الإمارة" name="emirate" error={errors.emirate}>
