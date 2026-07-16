@@ -44,7 +44,6 @@ function validate(values: {
   else if (email.length > 120) e.email = "البريد الإلكتروني طويل جداً";
 
   if (!values.emirate) e.emirate = "الرجاء اختيار الإمارة";
-  if (!values.category) e.category = "الرجاء اختيار فئة الشكوى";
 
   if (!values.details) e.details = "الرجاء كتابة تفاصيل الشكوى";
   else if (values.details.length < 30) e.details = "التفاصيل قصيرة جداً (30 حرفاً على الأقل)";
