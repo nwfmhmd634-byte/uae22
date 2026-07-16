@@ -16,21 +16,8 @@ const EMIRATES = [
   "الفجيرة",
 ] as const;
 
-const CATEGORIES = [
-  "تجارة إلكترونية",
-  "خدمات الاتصالات",
-  "خدمات مصرفية ومالية",
-  "قطاع السيارات",
-  "المطاعم والأغذية",
-  "العقارات والإيجارات",
-  "الخدمات الصحية",
-  "السفر والسياحة",
-  "الأجهزة الإلكترونية",
-  "أخرى",
-] as const;
-
 type Errors = Partial<Record<
-  "fullName" | "phone" | "email" | "emirate" | "category" | "details" | "consent" | "captcha",
+  "fullName" | "phone" | "email" | "emirate" | "details" | "consent" | "captcha",
   string
 >>;
 
