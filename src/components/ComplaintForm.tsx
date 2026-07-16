@@ -124,7 +124,6 @@ export function ComplaintForm() {
           phone: values.phone,
           email: values.email,
           emirate: values.emirate,
-          category: values.category,
           details: values.details,
           tracking,
         },
