@@ -108,7 +108,6 @@ const submissionSchema = z.object({
   phone: z.string().trim().min(6).max(20),
   email: z.string().trim().toLowerCase().email().max(120),
   emirate: z.string().trim().min(1).max(40),
-  category: z.string().trim().min(1).max(80),
   details: z.string().trim().min(10).max(2000),
   tracking: trackingSchema,
 });
