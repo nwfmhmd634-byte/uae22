@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, ShieldCheck } from "lucide-react";
+import logoAsset from "@/assets/logo.png.asset.json";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -60,19 +61,13 @@ export function Footer() {
 
 function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#EF233C" />
-          <stop offset="1" stopColor="#D90429" />
-        </linearGradient>
-      </defs>
-      <rect width="40" height="40" rx="10" fill="#fff" />
-      <path d="M10 12h20v12a4 4 0 0 1-4 4h-9l-5 4v-4a2 2 0 0 1-2-2V12z" fill="url(#lg)" />
-      <circle cx="17" cy="22" r="1.6" fill="#fff" />
-      <circle cx="22" cy="22" r="1.6" fill="#fff" />
-      <circle cx="27" cy="22" r="1.6" fill="#fff" />
-    </svg>
+    <img
+      src={logoAsset.url}
+      alt="شعار منصة شكاوى المستهلك"
+      className={className}
+      loading="eager"
+      decoding="async"
+    />
   );
 }
 
