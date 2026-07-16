@@ -14,6 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
+      complaint_submissions_log: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: string
+          ip_address: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          ip_address: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          ip_address?: string
+        }
+        Relationships: []
+      }
       email_otps: {
         Row: {
           attempts: number

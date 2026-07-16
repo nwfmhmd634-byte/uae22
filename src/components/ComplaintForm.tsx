@@ -147,8 +147,14 @@ export function ComplaintForm() {
       navigate({ to: "/thank-you" });
     } catch (err) {
       console.error("Complaint submission failed", err);
-      setSubmitError("تعذّر إرسال الشكوى الآن. يرجى المحاولة مرة أخرى.");
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes("RATE_LIMIT_EXCEEDED")) {
+        setSubmitError("لقد تجاوزت الحد المسموح (شكويان خلال 24 ساعة). يرجى المحاولة لاحقاً.");
+      } else {
+        setSubmitError("تعذّر إرسال الشكوى الآن. يرجى المحاولة مرة أخرى.");
+      }
     } finally {
+
       setSubmitting(false);
     }
   };
