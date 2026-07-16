@@ -101,7 +101,8 @@ export function ComplaintForm() {
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submitting || submittedRef.current) return;
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
 
     // Honeypot: bots often fill hidden fields
     if (trim(fd.get("website"))) return;
@@ -110,7 +111,13 @@ export function ComplaintForm() {
     const next = validate(values);
     setErrors(next);
     setSubmitError(null);
-    if (Object.keys(next).length > 0) return;
+    attemptedRef.current = true;
+    if (Object.keys(next).length > 0) {
+      const firstKey = Object.keys(next)[0];
+      const el = form.querySelector<HTMLElement>(`[name="${firstKey}"]`);
+      el?.focus();
+      return;
+    }
 
     setSubmitting(true);
     try {
