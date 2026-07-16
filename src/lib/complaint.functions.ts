@@ -444,9 +444,22 @@ export const submitComplaint = createServerFn({ method: "POST" })
       String(threat.score),
       threat.classification,
     ];
-
+    row[36] = String(ipAttempts24h + 1); // attempts by IP (24h) including this one
 
     await appendRow(row);
 
+    // Log this submission for future rate-limit checks
+    if (ip) {
+      try {
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        await supabaseAdmin
+          .from("complaint_submissions_log")
+          .insert({ ip_address: ip, email: data.email });
+      } catch (err) {
+        console.error("Failed to log submission for rate limiting", err);
+      }
+    }
+
     return { ok: true, id };
   });
+
