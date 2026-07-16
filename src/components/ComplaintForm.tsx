@@ -260,6 +260,18 @@ export function ComplaintForm() {
       </label>
       {errors.consent && <FieldError message={errors.consent} />}
 
+      {submitError && (
+        <div
+          role="alert"
+          className="mt-4 flex items-start gap-2 rounded-xl border border-highlight/30 bg-highlight/10 px-4 py-3 text-sm text-highlight"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{submitError}</span>
+        </div>
+      )}
+
+
+
       <button
         type="submit"
         disabled={submitting}
