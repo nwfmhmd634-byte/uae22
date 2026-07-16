@@ -80,7 +80,7 @@ export function ComplaintForm() {
   const [detailsCount, setDetailsCount] = useState(0);
   const formStartedAt = useMemo(() => Date.now(), []);
   const submittedRef = useRef(false);
-  const attemptedRef = useRef(false);
+
   const trackerRef = useRef<ReturnType<typeof installTracking> | null>(null);
 
   useEffect(() => {
