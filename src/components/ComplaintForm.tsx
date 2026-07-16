@@ -125,6 +125,11 @@ export function ComplaintForm() {
       return;
     }
 
+    if (!emailVerified) {
+      setSubmitError("يرجى التحقق من البريد الإلكتروني قبل إرسال البلاغ");
+      return;
+    }
+
     setSubmitting(true);
     try {
       const tracker = trackerRef.current;
