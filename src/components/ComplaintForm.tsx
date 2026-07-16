@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { CheckCircle2, Loader2, ShieldCheck, AlertCircle } from "lucide-react";
+import { CheckCircle2, Loader2, ShieldCheck, AlertCircle, Lock } from "lucide-react";
 import { collectTracking, installTracking } from "@/lib/tracking";
 import { submitComplaint } from "@/lib/complaint.functions";
+import { OtpVerification } from "./OtpVerification";
 
 const EMIRATES = [
   "أبوظبي",
