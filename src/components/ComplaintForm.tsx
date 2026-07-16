@@ -281,7 +281,6 @@ export function ComplaintForm() {
       phone: trim(fd.get("phone")),
       email: trim(fd.get("email")).toLowerCase(),
       emirate: trim(fd.get("emirate")),
-      category: trim(fd.get("category")),
       details: sanitize(trim(fd.get("details"))),
       consent: fd.get("consent") === "on",
     };
