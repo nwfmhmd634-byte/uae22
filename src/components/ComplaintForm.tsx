@@ -79,8 +79,13 @@ export function ComplaintForm() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [detailsCount, setDetailsCount] = useState(0);
+  const [verifiedEmail, setVerifiedEmail] = useState<string | null>(null);
+  const [emailValue, setEmailValue] = useState("");
   const formStartedAt = useMemo(() => Date.now(), []);
   const submittedRef = useRef(false);
+  const emailVerified = !!verifiedEmail && verifiedEmail === emailValue.trim().toLowerCase();
+  const canRequestOtp =
+    !errors.email && emailValue.trim().length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailValue.trim());
 
   const trackerRef = useRef<ReturnType<typeof installTracking> | null>(null);
 
