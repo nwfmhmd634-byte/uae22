@@ -441,7 +441,7 @@ export const submitComplaint = createServerFn({ method: "POST" })
       String(threat.score),
       threat.classification,
     ];
-    row[36] = String(ipAttempts24h + 1); // attempts by IP (24h) including this one
+    row[35] = String(ipAttempts24h + 1); // attempts by IP (24h) including this one
 
     await appendRow(row);
 
