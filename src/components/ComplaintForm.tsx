@@ -16,21 +16,8 @@ const EMIRATES = [
   "الفجيرة",
 ] as const;
 
-const CATEGORIES = [
-  "تجارة إلكترونية",
-  "خدمات الاتصالات",
-  "خدمات مصرفية ومالية",
-  "قطاع السيارات",
-  "المطاعم والأغذية",
-  "العقارات والإيجارات",
-  "الخدمات الصحية",
-  "السفر والسياحة",
-  "الأجهزة الإلكترونية",
-  "أخرى",
-] as const;
-
 type Errors = Partial<Record<
-  "fullName" | "phone" | "email" | "emirate" | "category" | "details" | "consent" | "captcha",
+  "fullName" | "phone" | "email" | "emirate" | "details" | "consent" | "captcha",
   string
 >>;
 
@@ -38,7 +25,7 @@ const trim = (v: FormDataEntryValue | null) => (typeof v === "string" ? v.trim()
 
 function validate(values: {
   fullName: string; phone: string; email: string; emirate: string;
-  category: string; details: string; consent: boolean;
+  details: string; consent: boolean;
 }): Errors {
   const e: Errors = {};
   if (!values.fullName) e.fullName = "الرجاء إدخال الاسم الكامل";
@@ -57,7 +44,6 @@ function validate(values: {
   else if (email.length > 120) e.email = "البريد الإلكتروني طويل جداً";
 
   if (!values.emirate) e.emirate = "الرجاء اختيار الإمارة";
-  if (!values.category) e.category = "الرجاء اختيار فئة الشكوى";
 
   if (!values.details) e.details = "الرجاء كتابة تفاصيل الشكوى";
   else if (values.details.length < 30) e.details = "التفاصيل قصيرة جداً (30 حرفاً على الأقل)";
@@ -138,7 +124,6 @@ export function ComplaintForm() {
           phone: values.phone,
           email: values.email,
           emirate: values.emirate,
-          category: values.category,
           details: values.details,
           tracking,
         },
@@ -225,16 +210,6 @@ export function ComplaintForm() {
           </select>
         </Field>
 
-        <Field label="فئة الشكوى" name="category" error={errors.category} className="md:col-span-2">
-          <select
-            id="category" name="category" required onBlur={onBlurField}
-            className={inputBase} aria-invalid={!!errors.category} defaultValue=""
-          >
-            <option value="" disabled>اختر فئة الشكوى</option>
-            {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-          </select>
-        </Field>
-
         <Field label="تفاصيل الشكوى" name="details" error={errors.details} className="md:col-span-2">
           <textarea
             id="details" name="details" required rows={5} maxLength={2000}
@@ -305,7 +280,6 @@ export function ComplaintForm() {
       phone: trim(fd.get("phone")),
       email: trim(fd.get("email")).toLowerCase(),
       emirate: trim(fd.get("emirate")),
-      category: trim(fd.get("category")),
       details: sanitize(trim(fd.get("details"))),
       consent: fd.get("consent") === "on",
     };

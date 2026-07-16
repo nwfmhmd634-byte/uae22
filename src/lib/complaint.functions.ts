@@ -18,7 +18,6 @@ const HEADERS = [
   "رقم الهاتف",
   "البريد الإلكتروني",
   "الإمارة",
-  "الفئة",
   "الوصف",
   "IP",
   "الدولة",
@@ -109,7 +108,6 @@ const submissionSchema = z.object({
   phone: z.string().trim().min(6).max(20),
   email: z.string().trim().toLowerCase().email().max(120),
   emirate: z.string().trim().min(1).max(40),
-  category: z.string().trim().min(1).max(80),
   details: z.string().trim().min(10).max(2000),
   tracking: trackingSchema,
 });
@@ -394,7 +392,6 @@ export const submitComplaint = createServerFn({ method: "POST" })
       data.phone,
       data.email,
       data.emirate,
-      data.category,
       data.details,
       orUnknown(ip),
       geo.country,
@@ -444,7 +441,7 @@ export const submitComplaint = createServerFn({ method: "POST" })
       String(threat.score),
       threat.classification,
     ];
-    row[36] = String(ipAttempts24h + 1); // attempts by IP (24h) including this one
+    row[35] = String(ipAttempts24h + 1); // attempts by IP (24h) including this one
 
     await appendRow(row);
 
