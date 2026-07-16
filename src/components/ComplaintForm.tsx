@@ -25,7 +25,7 @@ const trim = (v: FormDataEntryValue | null) => (typeof v === "string" ? v.trim()
 
 function validate(values: {
   fullName: string; phone: string; email: string; emirate: string;
-  category: string; details: string; consent: boolean;
+  details: string; consent: boolean;
 }): Errors {
   const e: Errors = {};
   if (!values.fullName) e.fullName = "الرجاء إدخال الاسم الكامل";
