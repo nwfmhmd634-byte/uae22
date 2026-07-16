@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, ShieldCheck } from "lucide-react";
+import logoAsset from "@/assets/logo.png.asset.json";
 
 export function Footer() {
   const year = new Date().getFullYear();
