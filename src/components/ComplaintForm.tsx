@@ -121,10 +121,8 @@ export function ComplaintForm() {
       return;
     }
 
-    if (!emailVerified) {
-      setSubmitError("يرجى التحقق من البريد الإلكتروني قبل إرسال البلاغ");
-      return;
-    }
+
+
 
     setSubmitting(true);
     try {
@@ -201,22 +199,15 @@ export function ComplaintForm() {
         </Field>
 
         <Field label="البريد الإلكتروني" name="email" error={errors.email}>
-          <div className="relative">
-            <input
-              id="email" name="email" type="email" autoComplete="email"
-              maxLength={120} required onBlur={onBlurField} dir="ltr"
-              value={emailValue}
-              onChange={(e) => setEmailValue(e.target.value)}
-              readOnly={emailVerified}
-              className={inputBase + (emailVerified ? " bg-emerald-50/50 pr-10" : "")}
-              placeholder="name@example.com"
-              aria-invalid={!!errors.email}
-            />
-            {emailVerified && (
-              <Lock className="pointer-events-none absolute inset-y-0 left-3 my-auto h-4 w-4 text-emerald-600" />
-            )}
-          </div>
+          <input
+            id="email" name="email" type="email" autoComplete="email"
+            maxLength={120} required onBlur={onBlurField} dir="ltr"
+            className={inputBase}
+            placeholder="name@example.com"
+            aria-invalid={!!errors.email}
+          />
         </Field>
+
 
         <Field label="الإمارة" name="emirate" error={errors.emirate}>
           <select
@@ -273,14 +264,6 @@ export function ComplaintForm() {
       </label>
       {errors.consent && <FieldError message={errors.consent} />}
 
-      <OtpVerification
-        email={emailValue.trim().toLowerCase()}
-        disabled={!canRequestOtp}
-        verified={emailVerified}
-        onVerified={() => setVerifiedEmail(emailValue.trim().toLowerCase())}
-        onReset={() => setVerifiedEmail(null)}
-      />
-
       {submitError && (
         <div
           role="alert"
@@ -293,17 +276,16 @@ export function ComplaintForm() {
 
       <button
         type="submit"
-        disabled={submitting || !emailVerified}
+        disabled={submitting}
         className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full gradient-accent px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {submitting ? (
           <><Loader2 className="h-4 w-4 animate-spin" /> جارٍ الإرسال...</>
-        ) : emailVerified ? (
-          <><CheckCircle2 className="h-4 w-4" /> إرسال البلاغ</>
         ) : (
-          <><Lock className="h-4 w-4" /> يرجى التحقق من البريد أولاً</>
+          <><CheckCircle2 className="h-4 w-4" /> إرسال البلاغ</>
         )}
       </button>
+
 
       <p className="mt-3 text-center text-xs text-muted-foreground">
         بالضغط على «إرسال» تؤكد أن البيانات المقدَّمة صحيحة على حد علمك.

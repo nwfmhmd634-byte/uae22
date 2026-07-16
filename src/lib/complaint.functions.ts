@@ -65,10 +65,8 @@ const HEADERS = [
   "عدد الأخطاء",
   "درجة الثقة",
   "التصنيف",
-  "تم التحقق من البريد",
-  "وقت التحقق",
-  "عدد محاولات التحقق",
 ] as const;
+
 
 const trackingSchema = z.object({
   landingPage: z.string().max(500),
@@ -327,18 +325,8 @@ async function appendRow(row: string[]): Promise<void> {
 export const submitComplaint = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => submissionSchema.parse(data))
   .handler(async ({ data }) => {
-    // Defense-in-depth: re-check email verification server-side.
-    const { assertEmailVerified } = await import("./otp.functions");
-    const verification = await assertEmailVerified(data.email);
-    if (!verification.ok) {
-      throw new Error(
-        verification.reason === "verification_expired"
-          ? "انتهت صلاحية التحقق، يرجى إعادة التحقق من البريد"
-          : "يرجى التحقق من البريد الإلكتروني قبل إرسال البلاغ",
-      );
-    }
-
     await ensureSheetAndHeaders();
+
 
     const ip = getClientIp();
     const geo = await lookupGeo(ip);
@@ -424,10 +412,8 @@ export const submitComplaint = createServerFn({ method: "POST" })
       String(data.tracking.errorCount),
       String(threat.score),
       threat.classification,
-      "Yes",
-      verification.verifiedAt,
-      String(verification.attempts),
     ];
+
 
     await appendRow(row);
 
