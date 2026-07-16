@@ -1,0 +1,14 @@
+{
+  "name": "منصة شكاوى المستهلك",
+  "short_name": "شكاوى المستهلك",
+  "description": "منصة إماراتية مستقلة لتوثيق شكاوى المستهلكين",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EDF2F4",
+  "theme_color": "#2B2D42",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
