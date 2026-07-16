@@ -35,39 +35,6 @@ export type Database = {
         }
         Relationships: []
       }
-      email_otps: {
-        Row: {
-          attempts: number
-          code_hash: string
-          created_at: string
-          email: string
-          expires_at: string
-          last_sent_at: string
-          salt: string
-          verified_at: string | null
-        }
-        Insert: {
-          attempts?: number
-          code_hash: string
-          created_at?: string
-          email: string
-          expires_at: string
-          last_sent_at?: string
-          salt: string
-          verified_at?: string | null
-        }
-        Update: {
-          attempts?: number
-          code_hash?: string
-          created_at?: string
-          email?: string
-          expires_at?: string
-          last_sent_at?: string
-          salt?: string
-          verified_at?: string | null
-        }
-        Relationships: []
-      }
     }
     Views: {
       [_ in never]: never
