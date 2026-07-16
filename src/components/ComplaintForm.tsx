@@ -80,22 +80,19 @@ export function ComplaintForm() {
   const [detailsCount, setDetailsCount] = useState(0);
   const formStartedAt = useMemo(() => Date.now(), []);
   const submittedRef = useRef(false);
+  const attemptedRef = useRef(false);
   const trackerRef = useRef<ReturnType<typeof installTracking> | null>(null);
 
   useEffect(() => {
     trackerRef.current = installTracking();
   }, []);
 
-  useEffect(() => {
-    const first = Object.keys(errors)[0];
-    if (!first || !formRef.current) return;
-    const el = formRef.current.querySelector<HTMLElement>(`[name="${first}"]`);
-    el?.focus();
-  }, [errors]);
-
   const onBlurField = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    // Only validate an individual field on blur — never touch other fields
+    // or move focus, otherwise typing/tabbing gets hijacked.
     const name = e.target.name as keyof Errors;
-    const fd = new FormData(formRef.current!);
+    if (!formRef.current) return;
+    const fd = new FormData(formRef.current);
     const values = readValues(fd);
     const next = validate(values);
     setErrors((prev) => ({ ...prev, [name]: next[name] }));
