@@ -10,7 +10,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
             <Link to="/" className="flex items-center gap-2">
-              <LogoMark className="h-9 w-9" />
+              <LogoMark className="h-14 w-14" />
               <span className="text-lg font-bold">منصة شكاوى المستهلك</span>
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
@@ -64,7 +64,7 @@ function LogoMark({ className }: { className?: string }) {
     <img
       src={logoAsset.url}
       alt="شعار منصة شكاوى المستهلك"
-      className={className}
+      className={`rounded-full object-cover ring-2 ring-accent/60 ring-offset-2 ring-offset-white shadow-md ${className ?? ""}`}
       loading="eager"
       decoding="async"
     />

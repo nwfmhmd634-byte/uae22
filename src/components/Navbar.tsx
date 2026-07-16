@@ -39,7 +39,7 @@ export function Navbar() {
     >
       <div className="container-x flex h-16 items-center justify-between md:h-20">
         <Link to="/" className="flex items-center gap-2.5" aria-label="الصفحة الرئيسية">
-          <LogoMark className="h-9 w-9" />
+          <LogoMark className="h-12 w-12 md:h-14 md:w-14" />
           <span className={["text-base font-bold md:text-lg", solid ? "text-primary" : "text-primary"].join(" ")}>
             منصة شكاوى المستهلك
           </span>
