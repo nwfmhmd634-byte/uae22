@@ -72,10 +72,19 @@ function sanitize(v: string) {
 
 export function ComplaintForm() {
   const navigate = useNavigate();
+  const submit = useServerFn(submitComplaint);
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Errors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [detailsCount, setDetailsCount] = useState(0);
+  const formStartedAt = useMemo(() => Date.now(), []);
+  const submittedRef = useRef(false);
+  const trackerRef = useRef<ReturnType<typeof installTracking> | null>(null);
+
+  useEffect(() => {
+    trackerRef.current = installTracking();
+  }, []);
 
   useEffect(() => {
     const first = Object.keys(errors)[0];
