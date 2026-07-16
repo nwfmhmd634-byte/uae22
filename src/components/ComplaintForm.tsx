@@ -211,16 +211,6 @@ export function ComplaintForm() {
           </select>
         </Field>
 
-        <Field label="فئة الشكوى" name="category" error={errors.category} className="md:col-span-2">
-          <select
-            id="category" name="category" required onBlur={onBlurField}
-            className={inputBase} aria-invalid={!!errors.category} defaultValue=""
-          >
-            <option value="" disabled>اختر فئة الشكوى</option>
-            {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-          </select>
-        </Field>
-
         <Field label="تفاصيل الشكوى" name="details" error={errors.details} className="md:col-span-2">
           <textarea
             id="details" name="details" required rows={5} maxLength={2000}
