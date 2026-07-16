@@ -277,6 +277,14 @@ export function ComplaintForm() {
       </label>
       {errors.consent && <FieldError message={errors.consent} />}
 
+      <OtpVerification
+        email={emailValue.trim().toLowerCase()}
+        disabled={!canRequestOtp}
+        verified={emailVerified}
+        onVerified={() => setVerifiedEmail(emailValue.trim().toLowerCase())}
+        onReset={() => setVerifiedEmail(null)}
+      />
+
       {submitError && (
         <div
           role="alert"
@@ -287,17 +295,17 @@ export function ComplaintForm() {
         </div>
       )}
 
-
-
       <button
         type="submit"
-        disabled={submitting}
+        disabled={submitting || !emailVerified}
         className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full gradient-accent px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {submitting ? (
           <><Loader2 className="h-4 w-4 animate-spin" /> جارٍ الإرسال...</>
+        ) : emailVerified ? (
+          <><CheckCircle2 className="h-4 w-4" /> إرسال البلاغ</>
         ) : (
-          <><CheckCircle2 className="h-4 w-4" /> إرسال الشكوى</>
+          <><Lock className="h-4 w-4" /> يرجى التحقق من البريد أولاً</>
         )}
       </button>
 
