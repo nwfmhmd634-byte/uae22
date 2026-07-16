@@ -76,6 +76,14 @@ const safe = <T,>(fn: () => T, fallback: T): T => {
   }
 };
 
+const safeAsync = async <T,>(fn: () => Promise<T>, fallback: T): Promise<T> => {
+  try {
+    return await fn();
+  } catch {
+    return fallback;
+  }
+};
+
 function ensureSession(): string {
   return safe(() => {
     let id = localStorage.getItem(STORAGE_KEYS.session);
