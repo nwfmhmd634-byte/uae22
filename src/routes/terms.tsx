@@ -23,9 +23,7 @@ function TermsPage() {
     <>
       <section className="pt-32 pb-10 gradient-hero">
         <div className="container-x max-w-3xl text-center">
-          <h1 className="text-4xl font-extrabold text-primary md:text-5xl text-balance">
-            الشروط والأحكام
-          </h1>
+          <h1 className="text-4xl font-extrabold text-primary md:text-5xl text-balance">الشروط والأحكام</h1>
           <p className="mt-3 text-sm text-muted-foreground">آخر تحديث: {new Date().toLocaleDateString("ar-AE")}</p>
         </div>
       </section>
@@ -43,8 +41,8 @@ function TermsPage() {
             </ul>
           </Block>
           <Block title="حدود المسؤولية">
-            المنصة تقدم خدمة توثيق وإرشاد فقط، ولا تضمن نتيجة محددة لأي شكوى، كما لا تعتبر
-            مسؤولة عن قرارات الجهات الأخرى.
+            المنصة تقدم خدمة توثيق وإرشاد فقط، ولا تضمن نتيجة محددة لأي شكوى، كما لا تعتبر مسؤولة عن قرارات الجهات
+            الأخرى.
           </Block>
           <Block title="الاستخدام المقبول">
             يُمنع استخدام المنصة لإرسال محتوى ضار، أو محاولة اختراق أنظمتها، أو إرسال شكاوى مكررة أو كيدية.
