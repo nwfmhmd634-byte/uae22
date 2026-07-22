@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, ShieldCheck } from "lucide-react";
-import logoAsset from "@/assets/logo.png.asset.json";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -11,7 +10,7 @@ export function Footer() {
           <div className="md:col-span-2">
             <Link to="/" className="flex items-center gap-2">
               <LogoMark className="h-14 w-14" />
-              <span className="text-lg font-bold">كككككككككككككككككككككك</span>
+              <span className="text-lg font-bold">منصة شكاوى المستهلك</span>
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
               منصة مستقلة تساعد المستهلكين في الإمارات على توثيق شكاواهم بطريقة منظمة وسريعة، وتقديم الإرشاد المناسب
@@ -89,9 +88,9 @@ export function Footer() {
 function LogoMark({ className }: { className?: string }) {
   return (
     <img
-      src={logoAsset.url}
+      src="/الاماراتت.png"
       alt="شعار منصة شكاوى المستهلك"
-      className={`rounded-full object-cover ring-2 ring-accent/60 ring-offset-2 ring-offset-white shadow-md ${className ?? ""}`}
+      className={`rounded-full object-cover ring-2 ring-accent/60 ring-offset-2 ring-offset-primary shadow-md ${className ?? ""}`}
       loading="eager"
       decoding="async"
     />

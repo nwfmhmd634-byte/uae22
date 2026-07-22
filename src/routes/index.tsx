@@ -5,7 +5,7 @@ import {
   MessageSquare, FileText, Search, CheckCircle2,
   ShoppingBag, Phone, Landmark, Car, UtensilsCrossed,
   Home as HomeIcon, HeartPulse, Plane, Cpu, MoreHorizontal,
-  ArrowLeft, Bell, BarChart3, Globe2,
+  ArrowLeft, Bell, BarChart3, Globe2, BadgeCheck,
 } from "lucide-react";
 import { ComplaintForm } from "../components/ComplaintForm";
 import { Section } from "../components/Section";
@@ -32,6 +32,7 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <ComplaintFormSection />
       <TrustIndicators />
       <WhyChoose />
       <HowItWorks />
@@ -45,9 +46,17 @@ function HomePage() {
 }
 
 /* ---------- HERO ---------- */
+/* Standalone, professional hero — no embedded form. The right column is now
+   a "live status" preview card that communicates process/credibility instead. */
 function Hero() {
+  const pipeline = [
+    { icon: FileText, label: "استلام الشكوى", state: "done" as const },
+    { icon: Search, label: "مراجعة وتوثيق", state: "active" as const },
+    { icon: CheckCircle2, label: "حل وإغلاق", state: "pending" as const },
+  ];
+
   return (
-    <section className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24 gradient-hero">
+    <section className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28 gradient-hero">
       {/* floating shapes */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-16 top-24 h-64 w-64 rounded-full bg-accent/10 blur-3xl animate-float-slow" />
@@ -55,7 +64,8 @@ function Hero() {
         <div className="absolute left-1/2 bottom-0 h-40 w-[80%] -translate-x-1/2 rounded-full bg-secondary/10 blur-3xl" />
       </div>
 
-      <div className="container-x relative grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+      <div className="container-x relative grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        {/* Text column */}
         <div className="animate-fade-up">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1.5 text-xs font-medium text-primary shadow-soft ring-1 ring-border">
             <span className="relative flex h-2 w-2">
@@ -111,8 +121,109 @@ function Hero() {
           </dl>
         </div>
 
+        {/* Visual column — process/status preview card instead of the form */}
         <div className="relative lg:pr-4">
-          <div aria-hidden className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-accent/10 via-transparent to-primary/10 blur-2xl" />
+          <div
+            aria-hidden
+            className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-accent/10 via-transparent to-primary/10 blur-2xl"
+          />
+
+          <div className="relative overflow-hidden rounded-3xl bg-white p-7 shadow-elevated ring-1 ring-border/70 md:p-8">
+            {/* Card header */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl gradient-primary text-white">
+                  <BadgeCheck className="h-4.5 w-4.5" />
+                </span>
+                <div className="leading-tight">
+                  <p className="text-sm font-bold text-primary">متابعة لحظية</p>
+                  <p className="text-xs text-muted-foreground">شكوى رقم CX-2026-0412</p>
+                </div>
+              </div>
+              <span className="rounded-full bg-accent/10 px-3 py-1 text-[11px] font-bold text-accent">
+                قيد المراجعة
+              </span>
+            </div>
+
+            {/* Pipeline */}
+            <ol className="relative mt-7 space-y-5">
+              <div
+                aria-hidden
+                className="absolute right-[19px] top-2 h-[calc(100%-1rem)] w-px bg-border"
+              />
+              {pipeline.map((step) => (
+                <li key={step.label} className="relative flex items-center gap-4">
+                  <span
+                    className={[
+                      "relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full ring-4 ring-white",
+                      step.state === "done" && "bg-primary text-white",
+                      step.state === "active" && "gradient-accent text-white",
+                      step.state === "pending" && "bg-muted text-muted-foreground",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                  >
+                    <step.icon className="h-4.5 w-4.5" />
+                  </span>
+                  <div>
+                    <p
+                      className={[
+                        "text-sm font-bold",
+                        step.state === "pending" ? "text-muted-foreground" : "text-primary",
+                      ].join(" ")}
+                    >
+                      {step.label}
+                    </p>
+                    {step.state === "active" && (
+                      <p className="text-xs text-accent">جارٍ العمل عليها الآن</p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            {/* Footer stat row */}
+            <div className="mt-7 grid grid-cols-2 gap-3 border-t border-border/70 pt-5">
+              <div>
+                <p className="text-lg font-black text-primary">36 ساعة</p>
+                <p className="text-xs text-muted-foreground">متوسط أول رد</p>
+              </div>
+              <div>
+                <p className="text-lg font-black text-primary">92%</p>
+                <p className="text-xs text-muted-foreground">نسبة المعالجة</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Floating badge */}
+          <div className="absolute -bottom-5 -right-5 hidden items-center gap-2.5 rounded-2xl bg-white px-4 py-3 shadow-soft ring-1 ring-border/70 sm:flex">
+            <ShieldCheck className="h-4 w-4 text-accent" />
+            <span className="text-xs font-bold text-primary">بياناتك مشفّرة بالكامل</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- COMPLAINT FORM (own section) ---------- */
+function ComplaintFormSection() {
+  return (
+    <section id="complaint-form-section" className="relative bg-white py-16 md:py-24">
+      <div className="container-x">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-4 py-1.5 text-xs font-bold text-accent">
+            سجّل شكواك
+          </span>
+          <h2 className="mt-4 text-2xl font-extrabold text-primary md:text-3xl text-balance">
+            الأمر لا يستغرق أكثر من دقيقة
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:text-base">
+            املأ النموذج بالتفاصيل الأساسية، وسنتولى الباقي.
+          </p>
+        </div>
+
+        <div className="mx-auto mt-10 max-w-xl">
           <ComplaintForm />
         </div>
       </div>

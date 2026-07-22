@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2, ShieldCheck, AlertCircle } from "lucide-react";
 import { collectTracking, installTracking } from "@/lib/tracking";
-import { submitComplaint } from "@/lib/complaint.functions";
-
+import { GOOGLE_SCRIPT_URL } from "@/lib/api";
 
 const EMIRATES = [
   "أبوظبي",
@@ -59,7 +57,6 @@ function sanitize(v: string) {
 
 export function ComplaintForm() {
   const navigate = useNavigate();
-  const submit = useServerFn(submitComplaint);
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -67,7 +64,6 @@ export function ComplaintForm() {
   const [detailsCount, setDetailsCount] = useState(0);
   const formStartedAt = useMemo(() => Date.now(), []);
   const submittedRef = useRef(false);
-
 
   const trackerRef = useRef<ReturnType<typeof installTracking> | null>(null);
 
@@ -88,7 +84,9 @@ export function ComplaintForm() {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     if (submitting || submittedRef.current) return;
+
     const form = e.currentTarget;
     const fd = new FormData(form);
 
@@ -96,50 +94,55 @@ export function ComplaintForm() {
     if (trim(fd.get("website"))) return;
 
     const values = readValues(fd);
+
     const next = validate(values);
+
     setErrors(next);
     setSubmitError(null);
-    
+
     if (Object.keys(next).length > 0) {
       const firstKey = Object.keys(next)[0];
-      const el = form.querySelector<HTMLElement>(`[name="${firstKey}"]`);
-      el?.focus();
+      form.querySelector<HTMLElement>(`[name="${firstKey}"]`)?.focus();
       return;
     }
 
-
-
-
     setSubmitting(true);
+
     try {
       const tracker = trackerRef.current;
+
       const tracking = await collectTracking({
         formStartedAt,
         interactionCount: tracker?.getInteractionCount() ?? 0,
         pasteCount: tracker?.getPasteCount() ?? 0,
       });
-      await submit({
-        data: {
-          fullName: values.fullName,
-          phone: values.phone,
-          email: values.email,
-          emirate: values.emirate,
-          details: values.details,
-          tracking,
-        },
-      });
+
+     await fetch(GOOGLE_SCRIPT_URL, {
+  method: "POST",
+  mode: "no-cors",
+  headers: {
+    "Content-Type": "text/plain;charset=utf-8",
+  },
+  body: JSON.stringify({
+    fullName: values.fullName,
+    phone: values.phone,
+    email: values.email,
+    emirate: values.emirate,
+    details: values.details,
+    tracking,
+  }),
+});
       submittedRef.current = true;
       navigate({ to: "/thank-you" });
     } catch (err) {
-      console.error("Complaint submission failed", err);
-      const msg = err instanceof Error ? err.message : String(err);
-      if (msg.includes("RATE_LIMIT_EXCEEDED")) {
-        setSubmitError("لقد تجاوزت الحد المسموح من الطلبات يرجى المحاولة لاحقاً.");
-      } else {
-        setSubmitError("تعذّر إرسال الشكوى الآن. يرجى المحاولة مرة أخرى.");
-      }
-    } finally {
+      console.error(err);
 
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "تعذّر إرسال الشكوى الآن. يرجى المحاولة مرة أخرى."
+      );
+    } finally {
       setSubmitting(false);
     }
   };
@@ -199,7 +202,6 @@ export function ComplaintForm() {
           />
         </Field>
 
-
         <Field label="الإمارة" name="emirate" error={errors.emirate}>
           <select
             id="emirate" name="emirate" required onBlur={onBlurField}
@@ -230,8 +232,6 @@ export function ComplaintForm() {
         type="text" name="website" tabIndex={-1} autoComplete="off"
         className="hidden" aria-hidden="true"
       />
-
-
 
       <label className="mt-4 flex items-start gap-3 text-sm text-primary/90">
         <input
@@ -266,7 +266,6 @@ export function ComplaintForm() {
           <><CheckCircle2 className="h-4 w-4" /> إرسال البلاغ</>
         )}
       </button>
-
 
       <p className="mt-3 text-center text-xs text-muted-foreground">
         بالضغط على «إرسال» تؤكد أن البيانات المقدَّمة صحيحة على حد علمك.

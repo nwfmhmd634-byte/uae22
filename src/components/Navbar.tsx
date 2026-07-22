@@ -1,7 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { LogoMark } from "./Footer";
 
 const links = [
   { to: "/", label: "الرئيسية" },
@@ -39,8 +38,12 @@ export function Navbar() {
     >
       <div className="container-x flex h-16 items-center justify-between md:h-20">
         <Link to="/" className="flex items-center gap-2.5" aria-label="الصفحة الرئيسية">
-          <LogoMark className="h-12 w-12 md:h-14 md:w-14" />
-          <span className={["text-base font-bold md:text-lg", solid ? "text-primary" : "text-primary"].join(" ")}>
+          <img
+            src="/الاماراتت.png"
+            alt="شعار منصة شكاوى المستهلك"
+            className="h-12 w-12 rounded-full object-cover ring-2 ring-ring ring-offset-2 ring-offset-background md:h-14 md:w-14"
+          />
+          <span className="text-base font-bold text-primary md:text-lg">
             منصة شكاوى المستهلك
           </span>
         </Link>
