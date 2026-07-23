@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import {
+import { useState, useEffect, useRef } from "react";import {
   ShieldCheck, Lock, Clock, Users, Sparkles, ChevronDown,
   MessageSquare, FileText, Search, CheckCircle2,
   ShoppingBag, Phone, Landmark, Car, UtensilsCrossed,
   Home as HomeIcon, HeartPulse, Plane, Cpu, MoreHorizontal,
-  ArrowLeft, Bell, BarChart3, Globe2, BadgeCheck,
+  ArrowLeft, Bell, BarChart3, Globe2,
 } from "lucide-react";
 import { ComplaintForm } from "../components/ComplaintForm";
 import { Section } from "../components/Section";
+import { Hero } from "../components/Hero";
 
 const PAGE_TITLE = "منصة شكاوى المستهلك — سجّل شكواك بسرية وسرعة";
 const PAGE_DESC =
@@ -42,167 +42,6 @@ function HomePage() {
       <FAQ />
       <FinalCTA />
     </>
-  );
-}
-
-/* ---------- HERO ---------- */
-/* Standalone, professional hero — no embedded form. The right column is now
-   a "live status" preview card that communicates process/credibility instead. */
-function Hero() {
-  const pipeline = [
-    { icon: FileText, label: "استلام الشكوى", state: "done" as const },
-    { icon: Search, label: "مراجعة وتوثيق", state: "active" as const },
-    { icon: CheckCircle2, label: "حل وإغلاق", state: "pending" as const },
-  ];
-
-  return (
-    <section className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28 gradient-hero">
-      {/* floating shapes */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-16 top-24 h-64 w-64 rounded-full bg-accent/10 blur-3xl animate-float-slow" />
-        <div className="absolute -right-10 top-40 h-72 w-72 rounded-full bg-primary/10 blur-3xl animate-float-slower" />
-        <div className="absolute left-1/2 bottom-0 h-40 w-[80%] -translate-x-1/2 rounded-full bg-secondary/10 blur-3xl" />
-      </div>
-
-      <div className="container-x relative grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-        {/* Text column */}
-        <div className="animate-fade-up">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1.5 text-xs font-medium text-primary shadow-soft ring-1 ring-border">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/60 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-            </span>
-            منصة مستقلة — غير حكومية
-          </div>
-
-          <h1 className="mt-5 text-4xl font-extrabold leading-tight text-primary md:text-5xl lg:text-6xl text-balance">
-            صوتك يستحق أن يُسمع.
-            <br />
-            <span className="relative inline-block">
-              <span className="relative z-10 bg-gradient-to-l from-accent to-highlight bg-clip-text text-transparent">
-                سجّل شكواك بثقة.
-              </span>
-              <span className="absolute inset-x-0 bottom-1 -z-0 h-3 bg-accent/15" />
-            </span>
-          </h1>
-
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            منصة إماراتية مستقلة تساعدك على توثيق شكاواك بطريقة منظّمة وسريعة،
-            مع الحفاظ التام على سرية بياناتك.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="#complaint-form"
-              className="inline-flex items-center gap-2 rounded-full gradient-accent px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:brightness-110"
-            >
-              ابدأ الشكوى الآن
-              <ArrowLeft className="h-4 w-4" />
-            </a>
-            <Link
-              to="/how-it-works"
-              className="inline-flex items-center gap-2 rounded-full border border-input bg-white px-6 py-3 text-sm font-semibold text-primary hover:bg-muted"
-            >
-              كيف تعمل المنصة؟
-            </Link>
-          </div>
-
-          <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-border/70 pt-6 text-start">
-            {[
-              { k: "سرية تامة", v: "بياناتك محمية" },
-              { k: "استجابة سريعة", v: "خلال 48 ساعة" },
-              { k: "7 إمارات", v: "تغطية كاملة" },
-            ].map((it) => (
-              <div key={it.k}>
-                <dt className="text-sm font-semibold text-primary">{it.k}</dt>
-                <dd className="text-xs text-muted-foreground">{it.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        {/* Visual column — process/status preview card instead of the form */}
-        <div className="relative lg:pr-4">
-          <div
-            aria-hidden
-            className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-accent/10 via-transparent to-primary/10 blur-2xl"
-          />
-
-          <div className="relative overflow-hidden rounded-3xl bg-white p-7 shadow-elevated ring-1 ring-border/70 md:p-8">
-            {/* Card header */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl gradient-primary text-white">
-                  <BadgeCheck className="h-4.5 w-4.5" />
-                </span>
-                <div className="leading-tight">
-                  <p className="text-sm font-bold text-primary">متابعة لحظية</p>
-                  <p className="text-xs text-muted-foreground">شكوى رقم CX-2026-0412</p>
-                </div>
-              </div>
-              <span className="rounded-full bg-accent/10 px-3 py-1 text-[11px] font-bold text-accent">
-                قيد المراجعة
-              </span>
-            </div>
-
-            {/* Pipeline */}
-            <ol className="relative mt-7 space-y-5">
-              <div
-                aria-hidden
-                className="absolute right-[19px] top-2 h-[calc(100%-1rem)] w-px bg-border"
-              />
-              {pipeline.map((step) => (
-                <li key={step.label} className="relative flex items-center gap-4">
-                  <span
-                    className={[
-                      "relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full ring-4 ring-white",
-                      step.state === "done" && "bg-primary text-white",
-                      step.state === "active" && "gradient-accent text-white",
-                      step.state === "pending" && "bg-muted text-muted-foreground",
-                    ]
-                      .filter(Boolean)
-                      .join(" ")}
-                  >
-                    <step.icon className="h-4.5 w-4.5" />
-                  </span>
-                  <div>
-                    <p
-                      className={[
-                        "text-sm font-bold",
-                        step.state === "pending" ? "text-muted-foreground" : "text-primary",
-                      ].join(" ")}
-                    >
-                      {step.label}
-                    </p>
-                    {step.state === "active" && (
-                      <p className="text-xs text-accent">جارٍ العمل عليها الآن</p>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            {/* Footer stat row */}
-            <div className="mt-7 grid grid-cols-2 gap-3 border-t border-border/70 pt-5">
-              <div>
-                <p className="text-lg font-black text-primary">36 ساعة</p>
-                <p className="text-xs text-muted-foreground">متوسط أول رد</p>
-              </div>
-              <div>
-                <p className="text-lg font-black text-primary">92%</p>
-                <p className="text-xs text-muted-foreground">نسبة المعالجة</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Floating badge */}
-          <div className="absolute -bottom-5 -right-5 hidden items-center gap-2.5 rounded-2xl bg-white px-4 py-3 shadow-soft ring-1 ring-border/70 sm:flex">
-            <ShieldCheck className="h-4 w-4 text-accent" />
-            <span className="text-xs font-bold text-primary">بياناتك مشفّرة بالكامل</span>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -404,13 +243,64 @@ function Features() {
 }
 
 /* ---------- STATS ---------- */
+/* ---------- STATS ---------- */
+function useCountUp(target: number, decimals: number, active: boolean, duration = 1400) {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    let raf: number;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+      setValue(target * eased);
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, target, duration]);
+  return decimals > 0 ? value.toFixed(decimals) : Math.round(value).toString();
+}
+
+function StatCounter({ stat }: { stat: (typeof STATS)[number] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const display = useCountUp(stat.target, stat.decimals, inView);
+  return (
+    <div ref={ref}>
+      <p className="text-4xl font-extrabold tabular-nums md:text-5xl">
+        {stat.prefix}
+        {display}
+        {stat.suffix}
+      </p>
+      <p className="mt-1 text-sm text-white/70">{stat.k}</p>
+    </div>
+  );
+}
+
+const STATS = [
+  { target: 48, decimals: 0, prefix: "", suffix: " ساعة", k: "متوسط زمن المراجعة" },
+  { target: 10, decimals: 0, prefix: "", suffix: "+", k: "فئات مغطاة" },
+  { target: 7, decimals: 0, prefix: "", suffix: "", k: "إمارات مدعومة" },
+  { target: 100, decimals: 0, prefix: "", suffix: "%", k: "التزام بالسرية" },
+] as const;
+
 function Stats() {
-  const stats = [
-    { v: "48 ساعة", k: "متوسط زمن المراجعة" },
-    { v: "10+", k: "فئات مغطاة" },
-    { v: "7", k: "إمارات مدعومة" },
-    { v: "100%", k: "التزام بالسرية" },
-  ];
   return (
     <section className="py-20 md:py-24">
       <div className="container-x">
@@ -418,11 +308,8 @@ function Stats() {
           <div aria-hidden className="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-accent/25 blur-3xl" />
           <div aria-hidden className="absolute -right-10 bottom-0 h-56 w-56 rounded-full bg-white/10 blur-3xl" />
           <div className="relative grid gap-8 md:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.k}>
-                <p className="text-4xl font-extrabold md:text-5xl">{s.v}</p>
-                <p className="mt-1 text-sm text-white/70">{s.k}</p>
-              </div>
+            {STATS.map((s) => (
+              <StatCounter key={s.k} stat={s} />
             ))}
           </div>
         </div>

@@ -37,13 +37,22 @@ export function Navbar() {
       ].join(" ")}
     >
       <div className="container-x flex h-16 items-center justify-between md:h-20">
-        <Link to="/" className="flex items-center gap-2.5" aria-label="الصفحة الرئيسية">
+        <Link
+          to="/"
+           className="flex items-center gap-2.5 md:me-6 md:-ms-25"
+          aria-label="الصفحة الرئيسية"
+        >
           <img
             src="/الاماراتت.png"
             alt="شعار منصة شكاوى المستهلك"
             className="h-12 w-12 rounded-full object-cover ring-2 ring-ring ring-offset-2 ring-offset-background md:h-14 md:w-14"
           />
-          <span className="text-base font-bold text-primary md:text-lg">
+          <span
+            className={[
+              "text-base font-bold md:text-lg transition-colors duration-300",
+              solid ? "text-primary" : "text-white drop-shadow-sm",
+            ].join(" ")}
+          >
             منصة شكاوى المستهلك
           </span>
         </Link>
@@ -53,26 +62,29 @@ export function Navbar() {
             <Link
               key={l.to}
               to={l.to}
-              className="rounded-full px-4 py-2 text-sm font-medium text-primary/80 transition hover:bg-primary/5 hover:text-primary"
-              activeProps={{ className: "bg-primary/5 text-primary" }}
+              className={[
+                "rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
+                solid
+                  ? "text-primary/80 hover:bg-primary/5 hover:text-primary"
+                  : "text-white/90 hover:bg-white/10 hover:text-white drop-shadow-sm",
+              ].join(" ")}
+              activeProps={{
+                className: solid ? "bg-primary/5 text-primary" : "bg-white/15 text-white",
+              }}
               activeOptions={{ exact: l.to === "/" }}
             >
               {l.label}
             </Link>
           ))}
-          <Link
-            to="/"
-            hash="complaint-form"
-            className="ms-3 inline-flex items-center rounded-full gradient-accent px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110"
-          >
-            تقديم شكوى
-          </Link>
         </nav>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="rounded-full p-2 text-primary hover:bg-primary/5 md:hidden"
+          className={[
+            "rounded-full p-2 transition-colors duration-300 md:hidden",
+            solid ? "text-primary hover:bg-primary/5" : "text-white hover:bg-white/10",
+          ].join(" ")}
           aria-label={open ? "إغلاق القائمة" : "فتح القائمة"}
           aria-expanded={open}
         >
@@ -94,13 +106,6 @@ export function Navbar() {
                 {l.label}
               </Link>
             ))}
-            <Link
-              to="/"
-              hash="complaint-form"
-              className="mt-2 inline-flex items-center justify-center rounded-full gradient-accent px-5 py-3 text-sm font-semibold text-white shadow-glow"
-            >
-              تقديم شكوى
-            </Link>
           </nav>
         </div>
       )}
