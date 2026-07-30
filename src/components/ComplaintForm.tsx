@@ -72,8 +72,6 @@ export function ComplaintForm() {
   }, []);
 
   const onBlurField = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    // Only validate an individual field on blur — never touch other fields
-    // or move focus, otherwise typing/tabbing gets hijacked.
     const name = e.target.name as keyof Errors;
     if (!formRef.current) return;
     const fd = new FormData(formRef.current);
@@ -90,11 +88,9 @@ export function ComplaintForm() {
     const form = e.currentTarget;
     const fd = new FormData(form);
 
-    // Honeypot: bots often fill hidden fields
     if (trim(fd.get("website"))) return;
 
     const values = readValues(fd);
-
     const next = validate(values);
 
     setErrors(next);
@@ -117,21 +113,32 @@ export function ComplaintForm() {
         pasteCount: tracker?.getPasteCount() ?? 0,
       });
 
-     await fetch(GOOGLE_SCRIPT_URL, {
-  method: "POST",
-  mode: "no-cors",
-  headers: {
-    "Content-Type": "text/plain;charset=utf-8",
-  },
-  body: JSON.stringify({
-    fullName: values.fullName,
-    phone: values.phone,
-    email: values.email,
-    emirate: values.emirate,
-    details: values.details,
-    tracking,
-  }),
-});
+      const res = await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8",
+        },
+        body: JSON.stringify({
+          fullName: values.fullName,
+          phone: values.phone,
+          email: values.email,
+          emirate: values.emirate,
+          details: values.details,
+          tracking,
+        }),
+      });
+
+      const result = await res.json();
+
+      if (!result.ok) {
+        if (result.code === "RATE_LIMIT_EXCEEDED") {
+          setSubmitError("عذراً! لقد تجاوزت حد التسجيل المسموح به (مرتان كل 24 ساعة). يرجى المحاولة لاحقاً.");
+        } else {
+          setSubmitError(result.message || "تعذّر إرسال الشكوى الآن. يرجى المحاولة مرة أخرى.");
+        }
+        return;
+      }
+
       submittedRef.current = true;
       navigate({ to: "/thank-you" });
     } catch (err) {
@@ -148,7 +155,7 @@ export function ComplaintForm() {
   };
 
   const inputBase =
-    "block w-full rounded-xl border border-input bg-white px-4 py-3 text-sm text-primary placeholder:text-muted-foreground/70 shadow-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10";
+    "block w-full rounded-2xl border border-gray-200 bg-gray-50/70 px-4 py-3.5 text-sm text-gray-900 placeholder:text-gray-400 shadow-sm outline-none transition-all duration-300 focus:border-[#d4af37] focus:bg-white focus:ring-4 focus:ring-[#d4af37]/15 hover:border-gray-300";
 
   return (
     <form
@@ -156,29 +163,36 @@ export function ComplaintForm() {
       onSubmit={onSubmit}
       noValidate
       id="complaint-form"
-      className="rounded-3xl bg-white p-6 shadow-elevated ring-1 ring-border/60 md:p-8"
+      className="relative overflow-hidden rounded-3xl bg-white p-8 md:p-12 shadow-2xl border border-gray-100/80 transition-all duration-300"
       aria-labelledby="complaint-form-title"
     >
-      <div className="flex items-start justify-between gap-4">
+      {/* لمسات إضاءة خلفية ناعمة وفاخرة */}
+      <div aria-hidden className="absolute -top-24 -left-24 h-64 w-64 rounded-full bg-[#d4af37]/10 blur-3xl pointer-events-none" />
+      <div aria-hidden className="absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-[#B80F17]/5 blur-3xl pointer-events-none" />
+
+      {/* الهيدر */}
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-gray-100">
         <div>
-          <h2 id="complaint-form-title" className="text-xl font-bold text-primary md:text-2xl">
+          <h2 id="complaint-form-title" className="text-2xl font-black text-gray-900 md:text-3xl tracking-tight">
             سجّل شكواك خلال دقيقة
           </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-sm text-gray-500 font-medium">
             نضمن سرية بياناتك ونسهّل عليك خطوة الشكوى.
           </p>
         </div>
-        <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-medium text-primary sm:inline-flex">
-          <ShieldCheck className="h-3.5 w-3.5 text-accent" /> مشفّر
+        <span className="shrink-0 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 px-4 py-1.5 text-xs font-bold text-[#b59326] shadow-sm">
+          <ShieldCheck className="h-4 w-4 text-[#d4af37]" /> مشفّر بالكامل
         </span>
       </div>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
+      {/* شبكة الحقول */}
+      <div className="relative z-10 mt-6 grid gap-5 md:grid-cols-2">
         <Field label="الاسم الكامل" name="fullName" error={errors.fullName}>
           <input
             id="fullName" name="fullName" type="text" autoComplete="name"
             maxLength={80} required onBlur={onBlurField}
-            className={inputBase} placeholder="الاسم الكامل"
+            className={`${inputBase} ${errors.fullName ? "border-red-500 bg-red-50/40 focus:border-red-500 focus:ring-red-500/10" : ""}`}
+            placeholder="الاسم الكامل"
             aria-invalid={!!errors.fullName}
           />
         </Field>
@@ -187,7 +201,8 @@ export function ComplaintForm() {
           <input
             id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel"
             maxLength={20} required onBlur={onBlurField} dir="ltr"
-            className={inputBase} placeholder="05XXXXXXXX"
+            className={`${inputBase} text-right ${errors.phone ? "border-red-500 bg-red-50/40 focus:border-red-500 focus:ring-red-500/10" : ""}`}
+            placeholder="05XXXXXXXX"
             aria-invalid={!!errors.phone}
           />
         </Field>
@@ -196,7 +211,7 @@ export function ComplaintForm() {
           <input
             id="email" name="email" type="email" autoComplete="email"
             maxLength={120} required onBlur={onBlurField} dir="ltr"
-            className={inputBase}
+            className={`${inputBase} text-right ${errors.email ? "border-red-500 bg-red-50/40 focus:border-red-500 focus:ring-red-500/10" : ""}`}
             placeholder="name@example.com"
             aria-invalid={!!errors.email}
           />
@@ -205,7 +220,8 @@ export function ComplaintForm() {
         <Field label="الإمارة" name="emirate" error={errors.emirate}>
           <select
             id="emirate" name="emirate" required onBlur={onBlurField}
-            className={inputBase} aria-invalid={!!errors.emirate} defaultValue=""
+            className={`${inputBase} cursor-pointer ${errors.emirate ? "border-red-500 bg-red-50/40 focus:border-red-500 focus:ring-red-500/10" : ""}`}
+            aria-invalid={!!errors.emirate} defaultValue=""
           >
             <option value="" disabled>اختر الإمارة</option>
             {EMIRATES.map((em) => <option key={em} value={em}>{em}</option>)}
@@ -217,11 +233,11 @@ export function ComplaintForm() {
             id="details" name="details" required rows={5} maxLength={2000}
             onBlur={onBlurField}
             onChange={(e) => setDetailsCount(e.target.value.length)}
-            className={inputBase + " resize-y"}
+            className={`${inputBase} resize-y min-h-[120px] ${errors.details ? "border-red-500 bg-red-50/40 focus:border-red-500 focus:ring-red-500/10" : ""}`}
             placeholder="اذكر تفاصيل الشكوى، الجهة المشتكى منها، التواريخ والمبالغ إن وجدت..."
             aria-invalid={!!errors.details}
           />
-          <div className="mt-1 flex justify-end text-xs text-muted-foreground">
+          <div className="mt-1 flex justify-end text-xs font-semibold text-gray-400">
             {detailsCount}/2000
           </div>
         </Field>
@@ -233,43 +249,50 @@ export function ComplaintForm() {
         className="hidden" aria-hidden="true"
       />
 
-      <label className="mt-4 flex items-start gap-3 text-sm text-primary/90">
-        <input
-          type="checkbox" name="consent" required
-          className="mt-1 h-4 w-4 rounded border-input text-accent focus:ring-accent/40"
-          onBlur={onBlurField as unknown as React.FocusEventHandler<HTMLInputElement>}
-        />
-        <span>
-          أوافق على <a href="/privacy" className="text-accent hover:underline">سياسة الخصوصية</a> وعلى معالجة بياناتي لغرض دراسة الشكوى فقط.
-        </span>
-      </label>
-      {errors.consent && <FieldError message={errors.consent} />}
+      {/* موافقة الخصوصية */}
+      <div className="relative z-10 mt-4 rounded-2xl bg-gray-50/50 p-3.5 border border-gray-100">
+        <label className="form-consent flex items-start gap-3 text-sm text-gray-600 cursor-pointer select-none">
+          <input
+            type="checkbox" name="consent" required
+            className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#d4af37] focus:ring-[#d4af37]/30 accent-[#d4af37] transition-all"
+            onBlur={onBlurField as unknown as React.FocusEventHandler<HTMLInputElement>}
+          />
+          <span className="leading-relaxed">
+            أوافق على <a href="/privacy" className="font-bold text-gray-900 underline underline-offset-4 decoration-[#d4af37] hover:text-[#b59326] transition-colors">سياسة الخصوصية</a> وعلى معالجة بياناتي لغرض دراسة الشكوى فقط.
+          </span>
+        </label>
+        {errors.consent && <FieldError message={errors.consent} />}
+      </div>
 
+      {/* رسالة الخطأ عند التعثر */}
       {submitError && (
         <div
           role="alert"
-          className="mt-4 flex items-start gap-2 rounded-xl border border-highlight/30 bg-highlight/10 px-4 py-3 text-sm text-highlight"
+          className="relative z-10 mt-4 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700 shadow-sm"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
           <span>{submitError}</span>
         </div>
       )}
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full gradient-accent px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
-      >
-        {submitting ? (
-          <><Loader2 className="h-4 w-4 animate-spin" /> جارٍ الإرسال...</>
-        ) : (
-          <><CheckCircle2 className="h-4 w-4" /> إرسال البلاغ</>
-        )}
-      </button>
+      {/* زر الإرسال بالتصميم الذهبي الفاخر المعتمد في الهيدر */}
+      <div className="relative z-10 mt-6">
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#d4af37] via-[#c5a028] to-[#b59326] px-6 py-4 text-sm font-extrabold text-black shadow-lg shadow-[#d4af37]/20 hover:shadow-xl hover:shadow-[#d4af37]/30 hover:brightness-105 active:scale-[0.99] transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-70"
+        >
+          {submitting ? (
+            <><Loader2 className="h-5 w-5 animate-spin" /> جارٍ الإرسال...</>
+          ) : (
+            <><CheckCircle2 className="h-5 w-5 stroke-[2.5]" /> إرسال البلاغ</>
+          )}
+        </button>
 
-      <p className="mt-3 text-center text-xs text-muted-foreground">
-        بالضغط على «إرسال» تؤكد أن البيانات المقدَّمة صحيحة على حد علمك.
-      </p>
+        <p className="mt-3 text-center text-xs text-gray-400 font-medium">
+          بالضغط على «إرسال البلاغ» تؤكد أن البيانات المقدَّمة صحيحة على حد علمك.
+        </p>
+      </div>
     </form>
   );
 
@@ -289,8 +312,8 @@ function Field({
   label, name, error, className, children,
 }: { label: string; name: string; error?: string; className?: string; children: React.ReactNode }) {
   return (
-    <div className={className}>
-      <label htmlFor={name} className="mb-1.5 block text-sm font-medium text-primary">
+    <div className={`form-field ${className ?? ""}`}>
+      <label htmlFor={name} className="mb-2 block text-sm font-bold text-gray-800">
         {label}
       </label>
       {children}
@@ -301,8 +324,8 @@ function Field({
 
 function FieldError({ message }: { message: string }) {
   return (
-    <p role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-highlight">
-      <AlertCircle className="h-3.5 w-3.5" /> {message}
+    <p role="alert" className="field-error mt-1.5 flex items-center gap-1.5 text-xs font-bold text-red-600">
+      <AlertCircle className="h-3.5 w-3.5 shrink-0" /> {message}
     </p>
   );
 }

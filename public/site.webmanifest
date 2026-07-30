@@ -9,6 +9,6 @@
   "lang": "ar",
   "dir": "rtl",
   "icons": [
-    { "src": "/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "/The-Emirates.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

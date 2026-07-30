@@ -69,105 +69,268 @@ function ComplaintFormSection() {
     </section>
   );
 }
-
-/* ---------- TRUST ---------- */
-function TrustIndicators() {
+/* ---------- TRUST INDICATORS ---------- */
+export function TrustIndicators() {
   const items = [
-    { icon: Lock, title: "تشفير كامل", desc: "حماية بيانات وفق أفضل المعايير" },
-    { icon: ShieldCheck, title: "منصة مستقلة", desc: "لا نمثّل أي جهة حكومية" },
-    { icon: Clock, title: "استجابة سريعة", desc: "متابعة خلال 48 ساعة" },
-    { icon: Users, title: "خبرة موثوقة", desc: "فريق مختص بمراجعة الشكاوى" },
+    { 
+      icon: Lock, 
+      title: "تشفير كامل", 
+      desc: "حماية بيانات وفق أعلى المعايير السيبرانية",
+      image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
+    },
+    { 
+      icon: ShieldCheck, 
+      title: "منصة مستقلة", 
+      desc: "حياد تام ولا نمثّل أي جهة حكومية",
+      image: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80"
+    },
+    { 
+      icon: Clock, 
+      title: "استجابة سريعة", 
+      desc: "متابعة ومراجعة دقيقة خلال 48 ساعة",
+      image: "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=600&q=80"
+    },
+    { 
+      icon: Users, 
+      title: "خبرة موثوقة", 
+      desc: "فريق متخصص ومحترف لخدمتك",
+      image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
+    },
   ];
+
   return (
-    <section className="border-y border-border/60 bg-white/60 py-10 backdrop-blur">
-      <div className="container-x grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map((it) => (
-          <div key={it.title} className="flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/5 text-primary ring-1 ring-primary/10">
-              <it.icon className="h-5 w-5" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-primary">{it.title}</p>
-              <p className="text-xs text-muted-foreground">{it.desc}</p>
-            </div>
-          </div>
-        ))}
+    <section className="relative py-14 overflow-hidden bg-[#0d0d0d]">
+      {/* لمسة ضوئية خلفية */}
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-[80%] rounded-full bg-[#d4af37]/5 blur-3xl" />
+
+      <div className="container-x relative z-10 mx-auto max-w-7xl px-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((it) => {
+            const Icon = it.icon;
+            return (
+              <div
+                key={it.title}
+                className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#d4af37]/50 hover:bg-white/10 hover:shadow-xl hover:shadow-[#d4af37]/10"
+              >
+                {/* خلفية الصورة المعالجة برقي */}
+                <div className="absolute inset-0 z-0 overflow-hidden opacity-20 transition-opacity duration-300 group-hover:opacity-35">
+                  <img
+                    src={it.image}
+                    alt={it.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 filter brightness-75 contrast-125"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#0d0a05] via-[#0d0a05]/80 to-transparent" />
+                </div>
+
+                {/* الأيقونة */}
+                <div className="relative z-10 flex h-13 w-13 shrink-0 items-center justify-center rounded-xl border border-[#d4af37]/30 bg-[#121212]/90 text-[#d4af37] shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#d4af37] group-hover:text-black">
+                  <Icon className="h-6 w-6 stroke-[2]" />
+                </div>
+
+                {/* النصوص */}
+                <div className="relative z-10 min-w-0">
+                  <h3 className="text-sm font-bold text-white transition-colors duration-200 group-hover:text-[#d4af37]">
+                    {it.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-gray-400 leading-snug">
+                    {it.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 }
+/* ---------- WHY CHOOSE US ---------- */
 
-/* ---------- WHY CHOOSE ---------- */
 function WhyChoose() {
   const items = [
-    { icon: ShieldCheck, title: "استقلالية تامة", desc: "منصة خاصة مستقلة عن أي جهة رسمية، تلتزم بالحياد والشفافية." },
-    { icon: Sparkles, title: "تجربة استخدام حديثة", desc: "واجهة عربية أنيقة تعمل بسلاسة على جميع الأجهزة." },
-    { icon: Lock, title: "خصوصية أولاً", desc: "بياناتك مشفّرة ولا تُشارك مع أطراف ثالثة دون إذنك." },
+    { 
+      icon: ShieldCheck, 
+      title: "استقلالية تامة", 
+      desc: "منصة خاصة مستقلة عن أي جهة رسمية، تلتزم بالحياد والشفافية والتوجيه القانوني السليم.",
+      badge: "حياد تام"
+    },
+    { 
+      icon: Sparkles, 
+      title: "تجربة استخدام حديثة", 
+      desc: "واجهة عربية أنيقة تضمن لك متابعة شكواك وسير مجرياتها بسهولة وسرعة من أي جهاز.",
+      badge: "سلسة وسريعة"
+    },
+    { 
+      icon: Lock, 
+      title: "خصوصية وأمان أولاً", 
+      desc: "بياناتك مشفّرة بأعلى معايير الأمان السيبراني ولا تُشارك مع أي طرف دون موافقتك الصريحة.",
+      badge: "تشفير كامل"
+    },
   ];
+
   return (
     <Section
       eyebrow="لماذا نحن"
       title="منصة صُمّمت لخدمة المستهلك أولاً"
-      description="نجمع بين البساطة، السرعة، والاحترافية لتمنحك تجربة تقديم شكوى سلسة."
+      description="نجمع بين البساطة، السرعة، والاحترافية لتمنحك تجربة تقديم شكوى سلسة وموثوقة."
     >
-      <div className="grid gap-6 md:grid-cols-3">
-        {items.map((it, i) => (
-          <div
-            key={it.title}
-            className="group relative overflow-hidden rounded-3xl bg-white p-8 shadow-soft ring-1 ring-border/70 transition hover:-translate-y-1 hover:shadow-elevated"
-          >
-            <div className="absolute inset-x-0 top-0 h-1 gradient-accent opacity-0 transition group-hover:opacity-100" />
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/10 text-accent">
-              <it.icon className="h-5 w-5" />
+      <div className="grid gap-8 md:grid-cols-3">
+        {items.map((it, i) => {
+          const Icon = it.icon;
+          return (
+            <div
+              key={it.title}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/50 p-8 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#D4AF37]/50 hover:shadow-xl hover:shadow-[#D4AF37]/5"
+            >
+              {/* لمسة خلفية ضوئية عند التمرير */}
+              <div className="absolute -left-12 -top-12 h-32 w-32 rounded-full bg-[#D4AF37]/10 blur-2xl transition-all duration-500 group-hover:bg-[#D4AF37]/20" />
+
+              <div>
+                {/* الرأس: الأيقونة والرقم */}
+                <div className="flex items-center justify-between">
+                  <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D4AF37]/10 text-[#D4AF37] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#D4AF37] group-hover:text-white group-hover:shadow-lg group-hover:shadow-[#D4AF37]/30">
+                    <Icon className="h-7 w-7" />
+                  </div>
+                  
+                  <span className="font-mono text-3xl font-extrabold text-slate-200 transition-colors duration-300 group-hover:text-[#D4AF37]/30">
+                    0{i + 1}
+                  </span>
+                </div>
+
+                {/* النص */}
+                <div className="mt-8">
+                  <span className="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 transition-colors duration-300 group-hover:bg-[#D4AF37]/10 group-hover:text-[#8C7120]">
+                    {it.badge}
+                  </span>
+                  
+                  <h3 className="mt-3 text-xl font-bold text-slate-900 transition-colors duration-200 group-hover:text-[#D4AF37]">
+                    {it.title}
+                  </h3>
+                  
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    {it.desc}
+                  </p>
+                </div>
+              </div>
+
+              {/* أسفل البطاقة */}
+              <div className="mt-8 flex items-center gap-2 border-t border-slate-100 pt-4 text-xs font-semibold text-slate-400 transition-colors group-hover:text-slate-700">
+                <span>اكتشف المزيد</span>
+                <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1 text-[#D4AF37]" />
+              </div>
             </div>
-            <h3 className="mt-5 text-lg font-bold text-primary">{it.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{it.desc}</p>
-            <span className="mt-6 inline-block text-4xl font-black text-muted-foreground/15">
-              0{i + 1}
-            </span>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </Section>
   );
 }
-
 /* ---------- HOW IT WORKS ---------- */
-function HowItWorks() {
+export function HowItWorks() {
   const steps = [
-    { icon: FileText, title: "املأ نموذج الشكوى", desc: "أدخل بياناتك وتفاصيل الشكوى بدقة." },
-    { icon: Search, title: "مراجعة أولية", desc: "يقوم فريقنا بفحص المعلومات المقدَّمة." },
-    { icon: MessageSquare, title: "توجيه وإرشاد", desc: "نُرشدك للجهة المختصة أو نقدّم النصيحة اللازمة." },
-    { icon: CheckCircle2, title: "متابعة", desc: "نتابع معك حتى يتم توثيق الشكوى بشكل صحيح." },
+    { 
+      icon: FileText, 
+      title: "املأ نموذج الشكوى", 
+      desc: "أدخل بياناتك وتفاصيل الشكوى بدقة في النموذج المخصص.",
+      image: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80"
+    },
+    { 
+      icon: Search, 
+      title: "مراجعة أولية", 
+      desc: "يقوم فريقنا المختص بفحص وتقييم المعلومات المقدَّمة.",
+      image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80"
+    },
+    { 
+      icon: MessageSquare, 
+      title: "توجيه وإرشاد", 
+      desc: "نُرشدك للجهة المختصة ونقدّم النصيحة القانونية والعملية.",
+      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+    },
+    { 
+      icon: CheckCircle2, 
+      title: "متابعة وإغلاق", 
+      desc: "نتابع معك خطوة بخطوة حتى يتم توثيق الشكوى ومعالجتها.",
+      image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
+    },
   ];
+
   return (
-    <Section
-      className="bg-white"
-      eyebrow="آلية العمل"
-      title="أربع خطوات فقط"
-      description="عملية بسيطة وواضحة من البداية حتى المتابعة."
-    >
-      <div className="relative">
-        <div aria-hidden className="absolute right-6 top-6 hidden h-[calc(100%-3rem)] w-px bg-gradient-to-b from-accent/40 via-border to-transparent md:right-1/2 md:hidden" />
-        <ol className="grid gap-6 md:grid-cols-4">
-          {steps.map((s, i) => (
-            <li
-              key={s.title}
-              className="relative rounded-3xl border border-border/70 bg-surface-elevated p-6 shadow-soft"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white">
-                  <s.icon className="h-5 w-5" />
-                </div>
-                <span className="text-3xl font-black text-primary/10">0{i + 1}</span>
-              </div>
-              <h3 className="mt-4 text-base font-bold text-primary">{s.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-            </li>
-          ))}
-        </ol>
+    <section className="relative py-20 bg-slate-950 overflow-hidden" id="how-it-works">
+      {/* لمسة إضاءة خلفية دائرية */}
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-96 w-[80%] rounded-full bg-[#d4af37]/5 blur-3xl" />
+
+      <div className="container-x relative z-10 mx-auto max-w-7xl px-4">
+        
+        {/* رأس القسم (Section Header) */}
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <span className="inline-block rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 px-4 py-1.5 text-xs font-bold text-[#d4af37] mb-3">
+            آلية العمل
+          </span>
+          <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight">
+            أربع خطوات فقط لاستعادة حقك
+          </h2>
+          <p className="mt-3 text-sm md:text-base text-gray-400 leading-relaxed">
+            رحلة بسيطة وواضحة نرافقك فيها من تقديم البلاغ وحتى التوثيق والمتابعة.
+          </p>
+        </div>
+
+        {/* شبكة الخطوات المتصلة */}
+        <div className="relative">
+          {/* خط التوصيل بين الخطوات على الشاشات الكبيرة */}
+          <div 
+            aria-hidden="true" 
+            className="hidden lg:block absolute top-1/2 left-12 right-12 h-0.5 -translate-y-8 bg-gradient-to-r from-[#d4af37]/10 via-[#d4af37]/40 to-[#d4af37]/10 z-0" 
+          />
+
+          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 relative z-10">
+            {steps.map((s, i) => {
+              const Icon = s.icon;
+              return (
+                <li
+                  key={s.title}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-8 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-[#d4af37]/50 hover:bg-white/[0.08] hover:shadow-2xl hover:shadow-[#d4af37]/10 min-h-[260px]"
+                >
+                  {/* خلفية الصورة المعالجة برقي */}
+                  <div className="absolute inset-0 z-0 overflow-hidden opacity-15 transition-all duration-500 group-hover:opacity-30 group-hover:scale-105">
+                    <img
+                      src={s.image}
+                      alt={s.title}
+                      className="h-full w-full object-cover filter brightness-50 contrast-125"
+                    />
+                    {/* التدرج الداكن لضمان وضوح النص */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent" />
+                  </div>
+
+                  {/* شارة رقم الخطوة والأيقونة */}
+                  <div className="relative z-10 flex items-center justify-between mb-6">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d4af37]/30 bg-[#141414]/90 text-[#d4af37] shadow-lg backdrop-blur-md transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#d4af37] group-hover:text-black">
+                      <Icon className="h-6 w-6 stroke-[2]" />
+                    </div>
+                    <span className="text-4xl font-black text-white/10 transition-colors duration-300 group-hover:text-[#d4af37]/30">
+                      0{i + 1}
+                    </span>
+                  </div>
+
+                  {/* تفاصيل الخطوة */}
+                  <div className="relative z-10 mt-4">
+                    <h3 className="text-lg font-bold text-white transition-colors duration-200 group-hover:text-[#d4af37]">
+                      {s.title}
+                    </h3>
+                    <p className="mt-2 text-xs md:text-sm text-gray-300 leading-relaxed font-medium">
+                      {s.desc}
+                    </p>
+                  </div>
+
+                  {/* شريط سفلي جمالي يتوهج عند الـ Hover */}
+                  <div className="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-10" />
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
       </div>
-    </Section>
+    </section>
   );
 }
 
@@ -371,6 +534,7 @@ function FAQ() {
     </Section>
   );
 }
+
 
 /* ---------- FINAL CTA ---------- */
 function FinalCTA() {
