@@ -79,11 +79,11 @@ export function TrustIndicators() {
       image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
     },
     { 
-      icon: ShieldCheck, 
-      title: "منصة مستقلة", 
-      desc: "حياد تام ولا نمثّل أي جهة حكومية",
-      image: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80"
-    },
+  icon: ShieldCheck, 
+  title: "منصة مستقلة", 
+  desc: "حياد تام ولا نمثّل أي جهة حكومية",
+  image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80"
+},
     { 
       icon: Clock, 
       title: "استجابة سريعة", 
@@ -232,28 +232,31 @@ export function HowItWorks() {
       icon: FileText, 
       title: "املأ نموذج الشكوى", 
       desc: "أدخل بياناتك وتفاصيل الشكوى بدقة في النموذج المخصص.",
-      image: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80"
+      // صورة نموذج إلكتروني واستمارة تقديم واضحة
+      image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=80"
     },
     { 
       icon: Search, 
       title: "مراجعة أولية", 
       desc: "يقوم فريقنا المختص بفحص وتقييم المعلومات المقدَّمة.",
-      image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80"
+      // صورة تدقيق ومراجعة مستندات
+      image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80"
     },
     { 
       icon: MessageSquare, 
       title: "توجيه وإرشاد", 
       desc: "نُرشدك للجهة المختصة ونقدّم النصيحة القانونية والعملية.",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+      // صورة استشارة وتواصل مباشر
+      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
     },
     { 
       icon: CheckCircle2, 
       title: "متابعة وإغلاق", 
       desc: "نتابع معك خطوة بخطوة حتى يتم توثيق الشكوى ومعالجتها.",
-      image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
+      // صورة مصافحة وتأكيد النجاح وإغلاق الملف
+      image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80"
     },
   ];
-
   return (
     <section className="relative py-20 bg-slate-950 overflow-hidden" id="how-it-works">
       {/* لمسة إضاءة خلفية دائرية */}
