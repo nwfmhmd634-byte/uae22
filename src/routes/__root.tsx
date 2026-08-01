@@ -88,21 +88,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: SITE_TITLE },
       { name: "twitter:description", content: SITE_DESC },
-      { title: "Lovable App" },
-      { property: "og:title", content: "Lovable App" },
-      { name: "twitter:title", content: "Lovable App" },
-      { name: "description", content: "UAE Consumer Voice is an independent platform for UAE consumers to submit and manage complaints." },
-      { property: "og:description", content: "UAE Consumer Voice is an independent platform for UAE consumers to submit and manage complaints." },
-      { name: "twitter:description", content: "UAE Consumer Voice is an independent platform for UAE consumers to submit and manage complaints." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/fff02e50-6422-4a1b-b4a4-b258b2245e2a/id-preview-3d4155d6--7e7ea694-900e-4cd4-96c5-4049b97a8f1a.lovable.app-1784207849231.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/fff02e50-6422-4a1b-b4a4-b258b2245e2a/id-preview-3d4155d6--7e7ea694-900e-4cd4-96c5-4049b97a8f1a.lovable.app-1784207849231.png" },
     ],
     links: [
+      /* 🔥 1. إضافة التحميل المسبق لصورة LCP لتخفيض التأخير 🔥 */
+      {
+        rel: "preload",
+        as: "image",
+        href: "/pexels-tommaso-10549875.webp",
+        type: "image/webp",
+      },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/svg+xml", href: "/The-Emirates.svg" },
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      /* 🔥 2. تسريع تحضير الخطوط بإضافة display=swap 🔥 */
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap",
