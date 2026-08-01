@@ -91,25 +91,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/fff02e50-6422-4a1b-b4a4-b258b2245e2a/id-preview-3d4155d6--7e7ea694-900e-4cd4-96c5-4049b97a8f1a.lovable.app-1784207849231.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/fff02e50-6422-4a1b-b4a4-b258b2245e2a/id-preview-3d4155d6--7e7ea694-900e-4cd4-96c5-4049b97a8f1a.lovable.app-1784207849231.png" },
     ],
-    links: [
-      /* 🔥 1. إضافة التحميل المسبق لصورة LCP لتخفيض التأخير 🔥 */
-      {
-        rel: "preload",
-        as: "image",
-        href: "/pexels-tommaso-10549875.webp",
-        type: "image/webp",
-      },
-      { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/svg+xml", href: "/The-Emirates.svg" },
-      { rel: "manifest", href: "/site.webmanifest" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      /* 🔥 2. تسريع تحضير الخطوط بإضافة display=swap 🔥 */
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap",
-      },
-    ],
+   links: [
+  /* 1. التحميل المسبق لصورة الـ Hero (منع تأخير LCP) */
+  {
+    rel: "preload",
+    as: "image",
+    href: "/pexels-tommaso-10549875.webp",
+    type: "image/webp",
+  },
+  
+  /* 2. تحضير الاتصال بسيرفر خطوط جوجل لسرعة الاستجابة */
+  { rel: "preconnect", href: "https://fonts.googleapis.com" },
+  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+
+  /* 3. رابط الخطوط مع إجبار المتصفح على عرض النص فوراً (display=swap) */
+  {
+    rel: "stylesheet",
+    href: "https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap",
+  },
+
+  /* باقي الروابط الخاصة بالملفات والـ Icons */
+  { rel: "stylesheet", href: appCss },
+  { rel: "icon", type: "image/svg+xml", href: "/The-Emirates.svg" },
+  { rel: "manifest", href: "/site.webmanifest" },
+],
     scripts: [
       {
         type: "application/ld+json",

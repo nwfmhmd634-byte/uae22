@@ -4,21 +4,23 @@ import { Link } from "@tanstack/react-router";
 export function Hero() {
   return (
     <section className="relative min-h-[85vh] bg-[#0a0a0a] pt-32 pb-20 overflow-hidden flex items-center justify-center">
-      
+
       {/* صورة الخلفية بعد التحسين */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/pexels-tommaso-10549875.webp" /* 🔥 1. تغيير الامتداد إلى WebP */
+          src="/pexels-tommaso-10549875.webp"
           alt="المجتمع الخليجي"
-          fetchPriority="high"                  /* 🔥 2. إعطاء أولوية تحميل قصوى */
-          decoding="sync"                       /* 🔥 3. معالجة سريعة متزامنة */
+          fetchPriority="high"
+          decoding="sync"
+          width="1920"
+          height="1080"
           className="h-full w-full object-cover object-center opacity-60 contrast-110 brightness-90"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 to-[#0a0a0a]/75" />
       </div>
 
       <div className="container-x relative z-10 mx-auto max-w-4xl text-center">
-        
+
         {/* وسم التوثيق المباشر */}
         <div className="inline-flex items-center gap-2 rounded-full border border-[#d4af37]/40 bg-[#121212]/90 backdrop-blur-md px-4 py-1.5 text-xs font-semibold text-[#d4af37] shadow-sm mb-6">
           <Sparkles className="h-3.5 w-3.5 text-[#d4af37]" />
@@ -40,7 +42,7 @@ export function Hero() {
 
         {/* أزرار الإجراء السريع */}
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          
+
           {/* ----- الزر الرئيسي الراقي (تقديم شكوى جديدة) ----- */}
           <Link
             to="/"
