@@ -12,4 +12,12 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  /* 🔥 إضافة إعدادات التحسين والأداء دون التعارض مع البلاجنز المدمجة 🔥 */
+  vite: {
+    build: {
+      target: "esnext",
+      cssCodeSplit: true,
+      minify: "esbuild",
+    },
+  },
 });
