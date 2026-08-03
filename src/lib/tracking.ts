@@ -33,6 +33,8 @@ const TRAFFIC_HOSTS: Array<[RegExp, string]> = [
 ];
 
 export interface CollectedTracking {
+  ip: string;                  // تم إضافة الـ IP
+  fingerprint: string;         // تم إضافة البصمة الفريدة
   landingPage: string;
   currentPage: string;
   referrer: string;
@@ -83,6 +85,23 @@ const safeAsync = async <T,>(fn: () => Promise<T>, fallback: T): Promise<T> => {
     return fallback;
   }
 };
+
+/**
+ * دالة لجلب IP المستخدم من جهة العميل
+ */
+async function fetchUserIp(): Promise<string> {
+  return safeAsync(async () => {
+    const controller = new AbortController();
+    const id = setTimeout(() => controller.abort(), 2500); // إيقاف الطلب إذا تأخر أكثر من 2.5 ثانية
+
+    const res = await fetch("https://api.ipify.org?format=json", {
+      signal: controller.signal,
+    });
+    clearTimeout(id);
+    const data = await res.json();
+    return data.ip || "Unknown IP";
+  }, "Unknown IP");
+}
 
 function ensureSession(): string {
   return safe(() => {
@@ -317,14 +336,22 @@ export async function collectTracking(opts: {
   const params = new URLSearchParams(window.location.search);
   const referrer = safeReferrer();
   const browser = detectBrowser();
-  const [canvasFp, webglFp, adBlock, battery] = await Promise.all([
+
+  // جلب البيانات المتزامنة وغير المتزامنة معاً بالتوازي
+  const [ip, canvasFp, webglFp, adBlock, battery] = await Promise.all([
+    fetchUserIp(),
     canvasFingerprint(),
     Promise.resolve(webglFingerprint()),
     detectAdBlock(),
     batteryLevel(),
   ]);
 
+  // تكوين بصمة الجهاز الفريدة (Fingerprint) عبر دمج الـ Canvas مع دقة الشاشة والدقة المنطقية
+  const fingerprint = `${canvasFp}_${window.screen.width}x${window.screen.height}`;
+
   return {
+    ip,
+    fingerprint,
     landingPage: ensureLanding(),
     currentPage: window.location.pathname + window.location.search,
     referrer,
